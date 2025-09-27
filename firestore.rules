@@ -1,0 +1,79 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users can only access their own data
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Ensure required fields are present
+    function hasRequiredFields(fields) {
+      return fields.keys().hasAll(['userId', 'createdAt']);
+    }
+
+    // Helper function to check if user is part of the wedding
+    function isWeddingMember(weddingId) {
+      return request.auth != null && 
+        exists(/databases/$(database)/documents/weddings/$(weddingId)) &&
+        (get(/databases/$(database)/documents/weddings/$(weddingId)).data.primaryUserId == request.auth.uid ||
+         get(/databases/$(database)/documents/weddings/$(weddingId)).data.partnerUserId == request.auth.uid);
+    }
+
+    // Budget Items Rules - Support both weddingId and userId (backward compatibility)
+    match /budgetItems/{budgetId} {
+      allow read, write: if (resource.data.keys().hasAny(['weddingId']) && isWeddingMember(resource.data.weddingId)) ||
+                            (resource.data.keys().hasAny(['userId']) && isOwner(resource.data.userId));
+      allow create: if request.auth != null && 
+        ((request.resource.data.keys().hasAny(['weddingId']) && isWeddingMember(request.resource.data.weddingId)) ||
+         (request.resource.data.keys().hasAny(['userId']) && request.resource.data.userId == request.auth.uid));
+    }
+
+    // Guests Rules - Support both weddingId and userId (backward compatibility)
+    match /guests/{guestId} {
+      allow read, write: if (resource.data.keys().hasAny(['weddingId']) && isWeddingMember(resource.data.weddingId)) ||
+                            (resource.data.keys().hasAny(['userId']) && isOwner(resource.data.userId));
+      allow create: if request.auth != null && 
+        ((request.resource.data.keys().hasAny(['weddingId']) && isWeddingMember(request.resource.data.weddingId)) ||
+         (request.resource.data.keys().hasAny(['userId']) && request.resource.data.userId == request.auth.uid));
+    }
+
+    // Tasks Rules - Support both weddingId and userId (backward compatibility)
+    match /tasks/{taskId} {
+      allow read, write: if (resource.data.keys().hasAny(['weddingId']) && isWeddingMember(resource.data.weddingId)) ||
+                            (resource.data.keys().hasAny(['userId']) && isOwner(resource.data.userId));
+      allow create: if request.auth != null && 
+        ((request.resource.data.keys().hasAny(['weddingId']) && isWeddingMember(request.resource.data.weddingId)) ||
+         (request.resource.data.keys().hasAny(['userId']) && request.resource.data.userId == request.auth.uid));
+    }
+
+    // User Profile Rules (optional for future expansion)
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      allow create: if isOwner(request.auth.uid);
+    }
+
+    // Wedding Rules - Allow access to wedding creators and partners
+    function isWeddingParticipant(weddingData) {
+      return request.auth != null && 
+        (request.auth.uid == weddingData.primaryUserId || 
+         request.auth.uid == weddingData.partnerUserId);
+    }
+
+    match /weddings/{weddingId} {
+      // Allow reading wedding for invite code validation (any authenticated user)
+      allow read: if request.auth != null;
+      
+      // Allow creating wedding (primary user only)
+      allow create: if request.auth != null && 
+        request.resource.data.primaryUserId == request.auth.uid;
+      
+      // Allow updating wedding - primary user can always update
+      allow update: if request.auth != null && request.auth.uid == resource.data.primaryUserId;
+      
+      // Allow updating wedding - partner can join (simplified rule)
+      allow update: if request.auth != null && 
+        request.resource.data.partnerUserId == request.auth.uid && 
+        !('partnerUserId' in resource.data);
+    }
+  }
+}

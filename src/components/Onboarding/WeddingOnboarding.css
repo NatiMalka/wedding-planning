@@ -1,0 +1,656 @@
+/* Wedding Onboarding Styles */
+.wedding-onboarding {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onboarding-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 248, 220, 0.95) 0%,
+    rgba(255, 255, 255, 0.98) 50%,
+    rgba(255, 215, 0, 0.1) 100%
+  );
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onboarding-container {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 20px;
+  padding: 4rem 3rem 3rem;
+  max-width: 500px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.1),
+    0 5px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  position: relative;
+  margin-top: 1rem;
+}
+
+/* Modern Progress Indicator */
+.progress-indicator-top {
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.progress-bar {
+  display: none; /* Hide the progress bar for cleaner look */
+}
+
+.progress-text {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  display: inline-block;
+  font-family: 'Heebo', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* Step Styles */
+.onboarding-step {
+  text-align: center;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-icon {
+  font-size: 5rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.3);
+  animation: gentle-bounce 2s ease-in-out infinite;
+}
+
+.step-icon.celebration {
+  animation: celebrate 2s ease-in-out infinite;
+}
+
+.step-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 0.75rem;
+  text-align: center;
+  line-height: 1.3;
+  font-family: 'Heebo', sans-serif;
+}
+
+.step-subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 2rem;
+  text-align: center;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 2rem;
+  text-align: right;
+  width: 100%;
+}
+
+.form-group label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-black);
+  margin-bottom: 0.75rem;
+  text-align: right;
+}
+
+.onboarding-input {
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 12px;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.3s ease;
+  text-align: right;
+  direction: rtl;
+}
+
+.onboarding-input:focus {
+  outline: none;
+  border-color: var(--primary-gold);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+  background: #fff;
+}
+
+.onboarding-input::placeholder {
+  color: #999;
+}
+
+.date-input {
+  text-align: center;
+  direction: ltr;
+}
+
+/* Modern Button Styles */
+.onboarding-button {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 2rem;
+  min-width: 180px;
+  font-family: 'Heebo', sans-serif;
+}
+
+.onboarding-button.primary {
+  background: linear-gradient(135deg, #FFD700, #FFA000);
+  color: #1a1a1a;
+  box-shadow: 0 4px 16px rgba(255, 215, 0, 0.25);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.onboarding-button.primary:hover {
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+.onboarding-button.large {
+  padding: 1.5rem 3rem;
+  font-size: 1.3rem;
+}
+
+.onboarding-button.disabled {
+  background: #ddd;
+  color: #999;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.onboarding-button.disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Encouraging Message */
+.encouraging-message {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 248, 220, 0.3));
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: #666;
+}
+
+/* Wedding Summary - RTL */
+.wedding-summary {
+  background: linear-gradient(135deg, rgba(255, 248, 220, 0.6), rgba(255, 255, 255, 0.8));
+  padding: 2rem;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  margin: 2rem 0;
+  direction: rtl;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+  direction: rtl;
+  text-align: right;
+  width: 100%;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  font-weight: 600;
+  color: #666;
+  white-space: nowrap;
+  order: 2;
+  text-align: right;
+}
+
+.summary-value {
+  font-weight: 700;
+  color: var(--primary-black);
+  font-size: 1.1rem;
+  text-align: left;
+  word-break: break-word;
+  max-width: 60%;
+  order: 1;
+}
+
+/* Animations */
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes celebrate {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.1) rotate(-5deg); }
+  75% { transform: scale(1.1) rotate(5deg); }
+}
+
+/* Collaboration Options */
+.collaboration-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.collaboration-option {
+  background: linear-gradient(145deg, #ffffff, #fffef7);
+  border: 2px solid rgba(255, 215, 0, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.collaboration-option:hover {
+  border-color: rgba(255, 215, 0, 0.4);
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.15);
+}
+
+.collaboration-option.selected {
+  border-color: var(--primary-gold);
+  background: linear-gradient(145deg, #fffef7, #ffffff);
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.2);
+}
+
+.collaboration-option .option-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.collaboration-option h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--primary-black);
+  margin-bottom: 0.5rem;
+}
+
+.collaboration-option p {
+  color: #666;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.option-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: right;
+  direction: rtl;
+}
+
+.option-features span {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Join Step */
+.join-step .form-group {
+  margin: 2rem 0;
+}
+
+.invite-code-input {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.invite-code-input.error {
+  border-color: #ff4757;
+  background-color: rgba(255, 71, 87, 0.05);
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ff4757;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background-color: rgba(255, 71, 87, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 71, 87, 0.2);
+}
+
+.error-icon {
+  font-size: 1rem;
+}
+
+/* Collaboration Choice */
+.collaboration-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.choice-option {
+  background: linear-gradient(145deg, #ffffff, #fffef7);
+  border: 2px solid rgba(255, 215, 0, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.choice-option:hover {
+  border-color: rgba(255, 215, 0, 0.4);
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.15);
+}
+
+.choice-option.selected {
+  border-color: var(--primary-gold);
+  background: linear-gradient(145deg, #fffef7, #ffffff);
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.2);
+}
+
+.choice-option .choice-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.choice-option h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--primary-black);
+  margin-bottom: 0.5rem;
+}
+
+.choice-option p {
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.choice-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: right;
+  direction: rtl;
+}
+
+.choice-benefits span {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* Invite Code Display */
+.invite-code-section {
+  background: linear-gradient(145deg, #fffef7, #ffffff);
+  border: 2px solid var(--primary-gold);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.invite-code-section h3 {
+  color: var(--primary-black);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.invite-code-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.invite-code {
+  background: var(--primary-gold);
+  color: var(--primary-black);
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-family: 'Courier New', monospace;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+.copy-code-btn {
+  background: var(--primary-white);
+  border: 2px solid var(--primary-gold);
+  color: var(--primary-black);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.copy-code-btn:hover {
+  background: var(--primary-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+.invite-instructions {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-top: 1rem;
+}
+
+/* Success Message */
+.success-message {
+  background: linear-gradient(145deg, rgba(46, 213, 115, 0.1), rgba(46, 213, 115, 0.05));
+  border: 2px solid rgba(46, 213, 115, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #2ed573;
+}
+
+.success-message p {
+  color: var(--primary-black);
+  font-size: 1.1rem;
+  margin: 0.5rem 0;
+  font-weight: 500;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .onboarding-container {
+    padding: 3rem 1.5rem 2rem;
+    max-width: 95%;
+    border-radius: 16px;
+  }
+
+  .progress-indicator-top {
+    top: 1.5rem;
+  }
+
+  .progress-text {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .step-title {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .step-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .onboarding-step {
+    min-height: 300px;
+  }
+
+  .onboarding-input {
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .onboarding-button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    min-width: 180px;
+  }
+
+  .onboarding-button.large {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.2rem;
+  }
+
+  .wedding-summary {
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .summary-item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: right;
+    direction: rtl;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .summary-value {
+    font-size: 0.95rem;
+    text-align: left;
+    max-width: 55%;
+    word-break: break-word;
+    order: 1;
+  }
+
+  .summary-label {
+    text-align: right;
+    white-space: nowrap;
+    max-width: 40%;
+    order: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .onboarding-container {
+    padding: 1.5rem 1rem;
+    max-height: 90vh;
+  }
+
+  .step-title {
+    font-size: 1.8rem;
+  }
+
+  .step-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .progress-indicator-top {
+    margin-bottom: 1.5rem;
+    padding: 0 1rem;
+  }
+  
+  .progress-text {
+    font-size: 1rem;
+    padding: 0.5rem 1.25rem;
+  }
+
+  .onboarding-step {
+    min-height: 250px;
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] .onboarding-input {
+  text-align: right;
+}
+
+[dir="rtl"] .form-group {
+  text-align: right;
+}
+
+[dir="rtl"] .summary-item {
+  flex-direction: row-reverse;
+}
+
+/* Accessibility */
+.onboarding-button:focus {
+  outline: 3px solid rgba(255, 215, 0, 0.5);
+  outline-offset: 2px;
+}
+
+.onboarding-input:focus {
+  outline: none;
+}

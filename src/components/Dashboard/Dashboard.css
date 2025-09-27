@@ -1,0 +1,1075 @@
+/* Dashboard Styles */
+.dashboard {
+  padding: 0;
+}
+
+/* Hero Section */
+.dashboard-hero {
+  height: 400px;
+  background: linear-gradient(135deg, 
+    rgba(255, 215, 0, 0.3) 0%, 
+    rgba(255, 248, 220, 0.4) 30%, 
+    rgba(255, 255, 255, 0.3) 70%, 
+    rgba(255, 215, 0, 0.2) 100%
+  ),
+  url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><defs><pattern id="fabric" patternUnits="userSpaceOnUse" width="100" height="100"><rect width="100" height="100" fill="%23f8f9fa"/><circle cx="20" cy="20" r="2" fill="%23e9ecef" opacity="0.3"/><circle cx="80" cy="60" r="1.5" fill="%23dee2e6" opacity="0.2"/><circle cx="50" cy="80" r="1" fill="%23ced4da" opacity="0.1"/></pattern></defs><rect width="1200" height="300" fill="url(%23fabric)"/><ellipse cx="600" cy="150" rx="200" ry="80" fill="%23fff8dc" opacity="0.6"/><ellipse cx="300" cy="100" rx="150" ry="60" fill="%23ffffff" opacity="0.4"/><ellipse cx="900" cy="200" rx="180" ry="70" fill="%23fffef7" opacity="0.5"/></svg>');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  border-radius: 0 0 24px 24px;
+  overflow: hidden;
+  margin-bottom: 3rem;
+  margin-top: 60px; /* Add space for desktop header */
+  box-shadow: 0 8px 32px rgba(255, 215, 0, 0.15);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 248, 220, 0.85) 50%,
+    rgba(255, 215, 0, 0.1) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  text-align: center;
+  color: var(--primary-black);
+  z-index: 2;
+}
+
+.hero-icon {
+  font-size: 5rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.3);
+  animation: gentle-pulse 3s ease-in-out infinite;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  color: var(--primary-black);
+  text-shadow: 2px 2px 4px rgba(255, 215, 0, 0.2);
+  font-family: 'Heebo', sans-serif;
+  letter-spacing: 1px;
+}
+
+.hero-details {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.wedding-date, .wedding-location {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 1.5rem 2.5rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 16px rgba(255, 215, 0, 0.2);
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  font-size: 1.2rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  min-width: 200px;
+  justify-content: center;
+}
+
+.wedding-date:hover, .wedding-location:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+}
+
+.date-icon, .location-icon {
+  font-size: 1.5rem;
+  color: var(--primary-gold);
+}
+
+/* Add decorative elements */
+.dashboard-hero::before {
+  content: '💍';
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 2rem;
+  opacity: 0.3;
+  animation: float 6s ease-in-out infinite;
+}
+
+.dashboard-hero::after {
+  content: '💍';
+  position: absolute;
+  bottom: 30px;
+  left: 50px;
+  font-size: 1.5rem;
+  opacity: 0.2;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+/* Animations */
+@keyframes gentle-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 248, 220, 0.3));
+  border-radius: 16px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.dashboard-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary-black);
+  text-shadow: 1px 1px 2px rgba(255, 215, 0, 0.3);
+}
+
+.dashboard-subtitle {
+  font-size: 1.2rem;
+  color: #666;
+  margin: 0;
+}
+
+/* Stats Cards */
+.stats-cards {
+  margin-bottom: 3rem;
+}
+
+.stats-card {
+  background: linear-gradient(145deg, #ffffff, #fffef7);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(255, 215, 0, 0.15);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-black);
+}
+
+.card-icon {
+  font-size: 1.5rem;
+  opacity: 0.8;
+}
+
+.card-content {
+  direction: rtl;
+}
+
+.main-stat {
+  margin-bottom: 1.2rem;
+  line-height: 1.2;
+}
+
+.main-stat .amount {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-black);
+  margin-bottom: 0.5rem;
+  word-break: break-word;
+  direction: rtl;
+}
+
+.main-stat .total {
+  font-size: 0.85rem;
+  color: #666;
+  display: block;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Simplified Budget Card */
+.budget-simple {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  direction: rtl;
+}
+
+.budget-total, .budget-remaining {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: rgba(255, 215, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.budget-remaining {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.budget-simple .label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #666;
+}
+
+.budget-simple .value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-black);
+}
+
+/* Progress bars */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #f1f1f1;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.stats-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.remaining {
+  color: #666;
+}
+
+.percentage {
+  font-weight: 600;
+  color: var(--primary-black);
+}
+
+/* Gift specific styles */
+.gift-comparison {
+  text-align: center;
+}
+
+.difference {
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 0.5rem;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+
+.difference.positive {
+  color: #2ed573;
+  background-color: rgba(46, 213, 115, 0.1);
+}
+
+.difference.negative {
+  color: #ff4757;
+  background-color: rgba(255, 71, 87, 0.1);
+}
+
+/* Guests specific styles */
+.rsvp-rate {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.rate-label {
+  color: #666;
+}
+
+.rate-value {
+  font-weight: 600;
+  color: var(--primary-black);
+}
+
+/* Tasks specific styles */
+.completion-rate {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Charts Section */
+.charts-section {
+  margin-bottom: 3rem;
+}
+
+.chart-container {
+  background: linear-gradient(145deg, #ffffff, #fffef7);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.chart-card {
+  background: linear-gradient(145deg, #ffffff, #fffef7);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  height: 100%;
+}
+
+.chart-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.chart-header h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--primary-black);
+}
+
+.chart-subtitle {
+  color: #666;
+  margin: 0;
+}
+
+.empty-chart {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Chart tooltips */
+.chart-tooltip {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-size: 0.9rem;
+  direction: rtl;
+}
+
+.tooltip-label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--primary-black);
+}
+
+.tooltip-value, .tooltip-paid {
+  margin: 0;
+  color: #666;
+}
+
+/* Category Summary */
+.category-summary {
+  margin-top: 1rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}
+
+.category-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-left: 0.75rem;
+}
+
+.category-info {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.category-name {
+  font-weight: 500;
+}
+
+.category-amount {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.category-status {
+  margin-right: 0.75rem;
+}
+
+.status-paid {
+  color: #2ed573;
+}
+
+.status-partial {
+  color: #ffa502;
+}
+
+.status-unpaid {
+  color: #ff4757;
+}
+
+/* Gifts Chart Specific */
+.gifts-summary {
+  margin-top: 0.5rem;
+}
+
+.difference-indicator {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.difference-indicator.positive {
+  background-color: rgba(46, 213, 115, 0.1);
+  color: #2ed573;
+}
+
+.difference-indicator.negative {
+  background-color: rgba(255, 71, 87, 0.1);
+  color: #ff4757;
+}
+
+.difference-amount {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.difference-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.gifts-details {
+  margin-top: 1.5rem;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: rgba(255, 215, 0, 0.05);
+  border-radius: 8px;
+}
+
+.detail-icon {
+  font-size: 1.5rem;
+}
+
+.detail-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.detail-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-black);
+}
+
+.percentage-display {
+  margin-top: 1rem;
+}
+
+.percentage-bar {
+  width: 100%;
+  height: 12px;
+  background-color: #f1f1f1;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.percentage-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.percentage-text {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+  display: block;
+}
+
+/* Progress Card */
+.progress-container, .activity-container {
+  height: 100%;
+}
+
+.progress-card, .activity-card {
+  background: linear-gradient(145deg, #ffffff, #fffef7);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-progress {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.progress-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Progress - Simplified */
+.progress-simple {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.progress-percentage-large {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary-black);
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar-simple {
+  width: 100%;
+  height: 8px;
+  background-color: #f1f1f1;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-fill-simple {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.progress-details {
+  text-align: center;
+}
+
+.completed-count {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-black);
+  margin-bottom: 0.5rem;
+}
+
+.motivational-text {
+  font-size: 0.9rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* Progress Stats */
+.progress-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-black);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.stat-divider {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Motivational Message */
+.motivational-message {
+  text-align: center;
+  margin: 1rem 0;
+  padding: 1rem;
+  background-color: rgba(255, 215, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.motivational-message p {
+  margin: 0;
+  color: var(--primary-black);
+  font-weight: 500;
+}
+
+/* Linear Progress */
+.linear-progress {
+  margin: 1rem 0;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: #f1f1f1;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.progress-action {
+  text-align: center;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+/* Activity List */
+.activity-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.activity-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-title {
+  font-weight: 600;
+  color: var(--primary-black);
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.activity-description {
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity-timestamp {
+  color: #999;
+  font-size: 0.8rem;
+}
+
+.activity-type {
+  flex-shrink: 0;
+}
+
+.type-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.type-badge.budget {
+  background-color: rgba(255, 215, 0, 0.2);
+  color: #DAA520;
+}
+
+.type-badge.guest {
+  background-color: rgba(78, 205, 196, 0.2);
+  color: #4ECDC4;
+}
+
+.type-badge.task {
+  background-color: rgba(255, 165, 2, 0.2);
+  color: #ffa502;
+}
+
+.empty-activity {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.quick-links {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.quick-link {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-gold);
+  color: var(--primary-black);
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.quick-link:hover {
+  background-color: var(--dark-gold);
+}
+
+.activity-footer {
+  text-align: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.view-all {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Bottom Section */
+.bottom-section {
+  margin-bottom: 3rem;
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.quick-actions h3 {
+  margin-bottom: 2rem;
+  margin-top: 0;
+  color: var(--primary-black);
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+  width: 100%;
+  order: 1;
+  flex-shrink: 0;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  order: 2;
+}
+
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(145deg, #ffffff, #fffef7);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(255, 215, 0, 0.15);
+  text-decoration: none;
+  color: inherit;
+}
+
+.action-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.action-content h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--primary-black);
+  font-size: 1.1rem;
+}
+
+.action-content p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .dashboard-hero {
+    height: 450px; /* Increased height for all content */
+    margin-bottom: 2rem;
+    padding-top: 80px; /* Add space for mobile header */
+  }
+  
+  .hero-title {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .hero-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero-details {
+    gap: 1.5rem;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1rem;
+  }
+  
+  .wedding-date, .wedding-location {
+    padding: 1.25rem 2rem;
+    font-size: 1.1rem;
+    min-width: 250px;
+  }
+  
+  .dashboard-hero::before,
+  .dashboard-hero::after {
+    display: none;
+  }
+  
+  .dashboard-header {
+    padding: 1.5rem;
+  }
+  
+  .dashboard-header h1 {
+    font-size: 2rem;
+  }
+  
+  .quick-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+    width: 100%;
+  }
+  
+  .quick-actions h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+    text-align: center;
+    width: 100%;
+    order: 1;
+    flex-shrink: 0;
+  }
+  
+  .actions-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+    order: 2;
+  }
+  
+  .action-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .detail-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .progress-stats {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .stat-divider {
+    display: none;
+  }
+  
+  .main-stat .amount {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+  
+  .main-stat .total {
+    font-size: 0.8rem;
+  }
+  
+  .stats-details {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.3rem;
+  }
+  
+  .budget-simple {
+    gap: 0.75rem;
+  }
+  
+  .budget-total, .budget-remaining {
+    padding: 0.6rem;
+  }
+  
+  .budget-simple .label {
+    font-size: 0.85rem;
+  }
+  
+  .budget-simple .value {
+    font-size: 1rem;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 480px) {
+  .dashboard-hero {
+    height: 420px; /* Increased height for small screens */
+    padding-top: 90px; /* More space for smaller screens */
+    margin-top: 0;
+  }
+  
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero-details {
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  
+  .wedding-date, .wedding-location {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+    min-width: 200px;
+  }
+  
+  .main-stat .amount {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .main-stat .total {
+    font-size: 0.75rem;
+  }
+  
+  .stats-card {
+    padding: 1.2rem 1rem;
+  }
+}
